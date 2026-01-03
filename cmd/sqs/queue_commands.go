@@ -152,29 +152,6 @@ func handlePurgeQueue(m *queue.Manager, args []string) error {
 	return nil
 }
 
-// handleListQueueTags lists all tags associated with a queue.
-func handleListQueueTags(m *queue.Manager, args []string) error {
-	if len(args) < 1 {
-		return fmt.Errorf("usage: list-queue-tags <name>")
-	}
-
-	name := args[0]
-	tags, err := m.ListQueueTags(name)
-	if err != nil {
-		return err
-	}
-
-	if len(tags) == 0 {
-		fmt.Println("No tags found")
-		return nil
-	}
-
-	fmt.Println("Tags:")
-	for k, v := range tags {
-		fmt.Printf("  %s = %s\n", k, v)
-	}
-	return nil
-}
 
 // handleListDeadLetterSourceQueues lists queues that have messages in their DLQ.
 func handleListDeadLetterSourceQueues(m *queue.Manager, args []string) error {

@@ -34,8 +34,6 @@ func main() {
 		err = handleSetQueueAttributes(manager, os.Args[2:])
 	case "purge-queue":
 		err = handlePurgeQueue(manager, os.Args[2:])
-	case "list-queue-tags":
-		err = handleListQueueTags(manager, os.Args[2:])
 	case "list-dead-letter-source-queues":
 		err = handleListDeadLetterSourceQueues(manager, os.Args[2:])
 	case "list-message-move-tasks":
@@ -78,7 +76,6 @@ func printUsage() {
 	fmt.Println("  get-queue-url <name>")
 	fmt.Println("  set-queue-attributes <name> [visibility-timeout-seconds] [max-receive-count]")
 	fmt.Println("  purge-queue <name>")
-	fmt.Println("  list-queue-tags <name>")
 	fmt.Println("  list-dead-letter-source-queues <name>")
 	fmt.Println("  list-message-move-tasks <name>")
 	fmt.Println("\nMessage Lifecycle Commands:")
